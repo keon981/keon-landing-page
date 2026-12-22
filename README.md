@@ -1,15 +1,36 @@
-# keon-landing-page
+# Astro + React + TypeScript + shadcn/ui
 
-柯均翰（Keon Ko）的個人 landing page — Neobrutalism 風格、中英雙語、深色模式。
+This is a template for a new Astro project with React, TypeScript, and shadcn/ui.
 
-## Development
+## Adding components
+
+To add components to your app, run the following command:
 
 ```bash
-npm install
-npm run dev      # dev server
-npm test         # vitest run
-npm run build    # tsc -b && vite build
-npm run preview  # preview production build
+npx shadcn@latest add button
 ```
 
-Built with Vite + React + TypeScript + Tailwind CSS v4 + shadcn/ui.
+This will place the ui components in the `src/components` directory.
+
+## Using components
+
+To use the components in your app, import them in an `.astro` file:
+
+```astro
+---
+import { Button } from "@/components/ui/button"
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Astro App</title>
+  </head>
+  <body>
+    <div class="grid h-screen place-items-center content-center">
+      <Button>Button</Button>
+    </div>
+  </body>
+</html>
+```
