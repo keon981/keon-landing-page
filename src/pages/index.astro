@@ -1,17 +1,31 @@
 ---
-import Layout from "@/layouts/main.astro"
+import { ModeToggle } from "@/components/mode-toggle"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import Layout from "@/layouts/main.astro"
 ---
 
 <Layout>
-  <div class="flex min-h-svh p-6">
-    <div class="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-      <div>
-        <h1 class="font-medium">Project ready!</h1>
-        <p>You may now add components and start building.</p>
-        <p>We've already added the button component for you.</p>
-        <Button client:load className="mt-2">Button</Button>
-      </div>
-    </div>
-  </div>
+  <div
+    class="contour-bg pointer-events-none fixed inset-0"
+    aria-hidden="true"
+  ></div>
+  <main class="relative mx-auto flex max-w-xl flex-col gap-6 p-8">
+    <ModeToggle client:load />
+    <Card>
+      <CardHeader>
+        <CardTitle>Card</CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-wrap gap-3">
+        <Button>default</Button>
+        <Button variant="accent">accent</Button>
+        <Button variant="neutral">neutral</Button>
+        <Badge>default</Badge>
+        <Badge variant="accent">accent</Badge>
+        <Badge variant="highlight">highlight</Badge>
+        <Badge variant="neutral">neutral</Badge>
+      </CardContent>
+    </Card>
+  </main>
 </Layout>
