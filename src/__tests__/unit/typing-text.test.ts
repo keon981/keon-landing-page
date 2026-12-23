@@ -1,7 +1,7 @@
 import { JSDOM } from 'jsdom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
-import { startTyping } from '@/lib/typing-text'
+import { startTyping } from '@/components/views/home/typing-text'
 
 const HOLD = 1800
 const KEY = 60

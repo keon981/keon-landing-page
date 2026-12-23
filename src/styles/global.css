@@ -76,7 +76,7 @@
   --font-sans: "Space Grotesk", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
 }
 
-/* Hidden until src/lib/animations.ts plays them; always visible without JS. */
+/* Hidden until src/components/views/home/animations.ts plays them; always visible without JS. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   [data-enter],
   [data-reveal] {

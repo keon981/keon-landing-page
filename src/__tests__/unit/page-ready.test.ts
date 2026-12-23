@@ -21,7 +21,7 @@ afterEach(() => {
 describe('pageReady', () => {
   it('keeps the loading screen for at least 300ms', async () => {
     const root = stubPage('<html data-loading>', Promise.resolve())
-    await import('@/lib/page-ready')
+    await import('@/components/views/home/page-ready')
     await vi.advanceTimersByTimeAsync(299)
     expect(root).toHaveAttribute('data-loading')
     await vi.advanceTimersByTimeAsync(1)
@@ -31,7 +31,7 @@ describe('pageReady', () => {
   it('waits for slow fonts', async () => {
     const fonts = Promise.withResolvers<void>()
     const root = stubPage('<html data-loading>', fonts.promise)
-    const { pageReady } = await import('@/lib/page-ready')
+    const { pageReady } = await import('@/components/views/home/page-ready')
     await vi.advanceTimersByTimeAsync(5000)
     expect(root).toHaveAttribute('data-loading')
     fonts.resolve()
@@ -41,7 +41,7 @@ describe('pageReady', () => {
 
   it('resolves right away when there is no loading screen', async () => {
     stubPage('<html>', new Promise(() => {}))
-    const { pageReady } = await import('@/lib/page-ready')
+    const { pageReady } = await import('@/components/views/home/page-ready')
     await expect(pageReady).resolves.toBeUndefined()
   })
 })

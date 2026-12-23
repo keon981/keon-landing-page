@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test'
 
-import ExperienceTimeline from '@/components/blocks/experience-timeline.astro'
+import ExperienceTimeline from '@/components/views/home/experience-timeline.astro'
 
 import { renderAstro } from '../render-astro'
 

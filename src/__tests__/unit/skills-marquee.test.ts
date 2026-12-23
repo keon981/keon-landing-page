@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test'
 
 import { skills } from '@/assets/data/skills'
-import SkillsMarquee from '@/components/blocks/skills-marquee.astro'
+import SkillsMarquee from '@/components/views/home/skills-marquee.astro'
 
 import { renderAstro } from '../render-astro'
 

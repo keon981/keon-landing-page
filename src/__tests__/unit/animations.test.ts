@@ -2,8 +2,8 @@ import { JSDOM } from 'jsdom'
 import { animate, hover, inView, press } from 'motion'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
-import Home from '@/components/views/home.astro'
-import { initAnimations } from '@/lib/animations'
+import { initAnimations } from '@/components/views/home/animations'
+import Home from '@/components/views/home/home.astro'
 
 import { renderAstro } from '../render-astro'
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test'
 
-import HeroSection from '@/components/blocks/hero-section.astro'
+import HeroSection from '@/components/views/home/hero-section.astro'
 
 import { renderAstro } from '../render-astro'
 
