@@ -1,0 +1,23 @@
+---
+import { Moon, Sun } from 'lucide-react'
+
+import { Button } from '@/components/ui/button'
+---
+
+<Button
+  variant="neutral"
+  size="icon"
+  aria-label="toggle theme"
+  data-theme-toggle
+>
+  <Moon className="dark:hidden" />
+  <Sun className="hidden dark:block" />
+</Button>
+
+<script>
+  import { toggleTheme } from '@/components/layout/theme'
+
+  document
+    .querySelectorAll('[data-theme-toggle]')
+    .forEach(button => button.addEventListener('click', toggleTheme))
+</script>

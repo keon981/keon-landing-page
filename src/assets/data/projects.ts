@@ -18,7 +18,7 @@ export interface ProjectImage {
 
 export interface Project {
   id: string
-  i18nKey: string // projects.items.<i18nKey>.title / .desc
+  i18nKey: 'p1' | 'p2' | 'p3' // projects.items.<i18nKey>.title / .desc
   tags: string[]
   codeUrl: string | null
   demoUrl: string | null
@@ -35,9 +35,9 @@ export const projects: Project[] = [
     demoUrl: 'https://medical.everfortuneai.com.tw/oncology-radiotherapy-ai',
     tone: 'main',
     image: {
-      avif: project1Avif,
-      webp: project1Webp,
-      fallback: project1Jpg,
+      avif: project1Avif.src,
+      webp: project1Webp.src,
+      fallback: project1Jpg.src,
       width: 512,
       height: 341,
     },
@@ -50,9 +50,9 @@ export const projects: Project[] = [
     demoUrl: 'https://kreads-app-virid.vercel.app/',
     tone: 'highlight',
     image: {
-      avif: project2Avif,
-      webp: project2Webp,
-      fallback: project2Jpg,
+      avif: project2Avif.src,
+      webp: project2Webp.src,
+      fallback: project2Jpg.src,
       width: 512,
       height: 341,
     },
@@ -65,9 +65,9 @@ export const projects: Project[] = [
     demoUrl: 'https://kreads-dashboard-app.vercel.app/',
     tone: 'accent',
     image: {
-      avif: project3Avif,
-      webp: project3Webp,
-      fallback: project3Jpg,
+      avif: project3Avif.src,
+      webp: project3Webp.src,
+      fallback: project3Jpg.src,
       width: 512,
       height: 341,
     },

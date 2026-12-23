@@ -1,0 +1,33 @@
+---
+import { skills } from '@/assets/data/skills'
+import { getLangFromUrl, useTranslations } from '@/lib/i18n'
+
+const t = useTranslations(getLangFromUrl(Astro.url))
+
+// The second copy fills the gap while the first one scrolls out.
+const copies = [false, true]
+---
+
+<section
+  id="skills"
+  aria-label={t.skills.title}
+  class="scroll-mt-24 border-y-2 border-border bg-surface py-4"
+>
+  <div class="group flex overflow-hidden motion-reduce:overflow-x-auto">
+    {copies.map(isCopy => (
+      <div
+        aria-hidden={isCopy ? 'true' : undefined}
+        class="flex shrink-0 items-center group-hover:paused motion-safe:animate-marquee"
+      >
+        {skills.map(({ name, icon: Icon }) => (
+          <div>
+            <span class="mx-6 inline-flex items-center gap-2 text-lg font-heading [&_svg]:size-5">
+              <Icon />
+              {name}
+            </span>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
