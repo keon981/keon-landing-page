@@ -1,8 +1,8 @@
 import { fireEvent, within } from '@testing-library/dom'
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 
+import { initNavbar } from '@/components/layout/navbar'
 import Navbar from '@/components/layout/navbar.astro'
-import { initNavbar } from '@/lib/navbar'
 
 import { renderAstro } from '../render-astro'
 

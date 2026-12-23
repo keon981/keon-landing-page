@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 
+import { toggleTheme } from '@/components/layout/theme'
 import Home from '@/components/views/home/home.astro'
-import { toggleTheme } from '@/lib/theme'
 
 import { renderAstro } from '../render-astro'
 
