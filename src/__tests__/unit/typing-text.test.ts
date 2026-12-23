@@ -20,17 +20,29 @@ afterEach(() => {
 })
 
 describe("startTyping", () => {
-  it("keeps the first text until the hold time ends", async () => {
+  it("clears the text and waits for the start delay", async () => {
+    const element = createElement("ab")
+    void startTyping(element, ["ab", "cd"], 1000)
+    expect(element.textContent).toBe("")
+    await vi.advanceTimersByTimeAsync(999)
+    expect(element.textContent).toBe("")
+    await vi.advanceTimersByTimeAsync(1)
+    expect(element.textContent).toBe("a")
+  })
+
+  it("types the first text and holds it", async () => {
     const element = createElement("ab")
     void startTyping(element, ["ab", "cd"])
+    await vi.advanceTimersByTimeAsync(KEY * 2)
+    expect(element.textContent).toBe("ab")
     await vi.advanceTimersByTimeAsync(HOLD - 1)
-    expect(element).toHaveTextContent("ab")
+    expect(element.textContent).toBe("ab")
   })
 
   it("deletes the old text, then types the next one", async () => {
     const element = createElement("ab")
     void startTyping(element, ["ab", "cd"])
-    await vi.advanceTimersByTimeAsync(HOLD)
+    await vi.advanceTimersByTimeAsync(KEY * 2 + HOLD)
     expect(element.textContent).toBe("a")
     await vi.advanceTimersByTimeAsync(KEY)
     expect(element.textContent).toBe("")
@@ -39,16 +51,16 @@ describe("startTyping", () => {
   })
 
   it("keeps the shared prefix", async () => {
-    const element = createElement("React dev")
+    const element = createElement("")
     void startTyping(element, ["React dev", "React"])
-    await vi.advanceTimersByTimeAsync(HOLD + KEY * 10)
+    await vi.advanceTimersByTimeAsync(KEY * 9 + HOLD + KEY * 10)
     expect(element.textContent).toBe("React")
   })
 
   it("loops back to the first text", async () => {
-    const element = createElement("ab")
+    const element = createElement("")
     void startTyping(element, ["ab", "cd"])
-    await vi.advanceTimersByTimeAsync((HOLD + KEY * 4) * 2)
+    await vi.advanceTimersByTimeAsync(KEY * 2 + (HOLD + KEY * 4) * 2)
     expect(element.textContent).toBe("ab")
   })
 })

@@ -16,9 +16,15 @@ async function typeText(element: HTMLElement, next: string) {
   }
 }
 
-export async function startTyping(element: HTMLElement, texts: string[]) {
-  for (let i = 1; ; i++) {
-    await wait(HOLD_DELAY)
+export async function startTyping(
+  element: HTMLElement,
+  texts: string[],
+  startDelay = 0
+) {
+  element.textContent = ""
+  await wait(startDelay)
+  for (let i = 0; ; i++) {
     await typeText(element, texts[i % texts.length])
+    await wait(HOLD_DELAY)
   }
 }
