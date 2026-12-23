@@ -24,18 +24,19 @@ Use `vp run build`, not `vp build`: the latter runs Vite directly instead of Ast
 
 ```
 src/
-├── i18n/          # all text (ui.ts) and translation helpers (utils.ts)
 ├── pages/         # routes: / (zh-TW) and /en/
 ├── components/
 │   ├── views/     # page content, shared by both languages
 │   ├── layout/    # root layout (SEO tags, fonts, theme script), navbar, footer
 │   ├── blocks/    # page sections
 │   └── ui/        # shadcn/ui components
-├── assets/data/   # experience, projects and skills
+├── assets/
+│   ├── i18n/      # all text, both languages (ui.ts)
+│   └── data/      # experience, projects and skills
 └── lib/           # browser scripts and utilities
 ```
 
 ## Editing content
 
-- Text: edit the key in both languages in `src/i18n/ui.ts`. Tests fail when a key is missing in one of them.
+- Text: edit the key in both languages in `src/assets/i18n/ui.ts`. Tests fail when a key is missing in one of them.
 - Dates, links, images and tags: edit the files in `src/assets/data/`.

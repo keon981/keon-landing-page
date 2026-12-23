@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test'
 
-import { ui } from '@/i18n/ui'
-import { getLangFromUrl, useTranslations } from '@/i18n/utils'
+import { ui } from '@/assets/i18n/ui'
+import { getLangFromUrl, useTranslations } from '@/lib/i18n'
 
 describe('ui', () => {
   it('has the same keys in both languages', () => {

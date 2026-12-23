@@ -4,7 +4,7 @@ import { Menu } from 'lucide-react'
 import LanguagePicker from '@/components/layout/language-picker.astro'
 import ThemeToggle from '@/components/layout/theme-toggle.astro'
 import { Button, buttonVariants } from '@/components/ui/button'
-import { getLangFromUrl, useTranslations } from '@/i18n/utils'
+import { getLangFromUrl, useTranslations } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 
 const t = useTranslations(getLangFromUrl(Astro.url))

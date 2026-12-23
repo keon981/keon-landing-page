@@ -1,4 +1,4 @@
-import type { UiKey } from '@/i18n/utils'
+import type { UiKey } from '@/lib/i18n'
 
 export interface Experience {
   role: UiKey

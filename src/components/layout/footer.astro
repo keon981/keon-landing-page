@@ -4,7 +4,7 @@ import { SiGithub } from 'react-icons/si'
 import { Mail } from 'lucide-react'
 
 import { buttonVariants } from '@/components/ui/button'
-import { getLangFromUrl, useTranslations } from '@/i18n/utils'
+import { getLangFromUrl, useTranslations } from '@/lib/i18n'
 
 const t = useTranslations(getLangFromUrl(Astro.url))
 const year = String(new Date().getFullYear())
