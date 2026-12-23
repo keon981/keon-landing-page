@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test'
 
-import Home from '@/views/home.astro'
+import Home from '@/components/views/home.astro'
 
 import { renderAstro } from '../render-astro'
 

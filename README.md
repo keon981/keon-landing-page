@@ -26,9 +26,8 @@ Use `vp run build`, not `vp build`: the latter runs Vite directly instead of Ast
 src/
 ├── i18n/          # all text (ui.ts) and translation helpers (utils.ts)
 ├── pages/         # routes: / (zh-TW) and /en/
-├── views/         # page content, shared by both languages
 ├── layouts/       # html shell, SEO tags, theme script
-├── components/    # sections and UI components
+├── components/    # views/ (page content, shared by both languages), sections and UI components
 ├── assets/data/   # experience, projects and skills
 └── lib/           # browser scripts and utilities
 ```
