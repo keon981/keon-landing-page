@@ -5,7 +5,7 @@ export const languages = {
 
 export const defaultLang = 'zh-TW'
 
-export const ui = {
+export const translations = {
   'zh-TW': {
     seo: {
       title: 'Keon Ke',

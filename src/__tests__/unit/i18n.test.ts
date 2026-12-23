@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test'
 
-import { ui } from '@/assets/i18n/ui'
+import { translations } from '@/assets/i18n/ui'
 import { getLangFromUrl, useTranslations } from '@/lib/i18n'
 
 function flatten(node: object, prefix = ''): [string, string][] {
@@ -13,12 +13,12 @@ function flatten(node: object, prefix = ''): [string, string][] {
 
 describe('ui', () => {
   it('has the same keys in both languages', () => {
-    const keys = flatten(ui.en).map(([key]) => key)
-    expect(keys).toEqual(flatten(ui['zh-TW']).map(([key]) => key))
+    const keys = flatten(translations.en).map(([key]) => key)
+    expect(keys).toEqual(flatten(translations['zh-TW']).map(([key]) => key))
   })
 
   it('has no empty English text', () => {
-    const emptyKeys = flatten(ui.en)
+    const emptyKeys = flatten(translations.en)
       .filter(([, text]) => text.trim() === '')
       .map(([key]) => key)
     expect(emptyKeys).toEqual([])
