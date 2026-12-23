@@ -1,24 +1,12 @@
-import type { UiKey } from '@/lib/i18n'
-
 export interface Experience {
-  role: UiKey
-  company: UiKey
-  bullets: UiKey[]
+  i18nKey: 'efai' // experience.<i18nKey>.role / .company / .bullets
   from: string // 'YYYY.MM'
   to: string | null // null = present
 }
 
 export const experiences: Experience[] = [
   {
-    role: 'experience.efai.role',
-    company: 'experience.efai.company',
-    bullets: [
-      'experience.efai.bullets.0',
-      'experience.efai.bullets.1',
-      'experience.efai.bullets.2',
-      'experience.efai.bullets.3',
-      'experience.efai.bullets.4',
-    ],
+    i18nKey: 'efai',
     from: '2023.04',
     to: '2026.06',
   },

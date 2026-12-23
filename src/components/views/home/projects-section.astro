@@ -30,7 +30,7 @@ const toneClass = {
 >
   <div class="mx-auto max-w-5xl px-4">
     <h2 class="mb-8 inline-block rounded-base border-2 border-border bg-surface px-4 py-2 text-2xl font-heading shadow-shadow transition-all duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0_0_var(--border)]">
-      {t('projects.title')} 🚀
+      {t.projects.title} 🚀
     </h2>
     <div class="grid gap-6 md:grid-cols-3">
       {projects.map((p, i) => (
@@ -60,10 +60,10 @@ const toneClass = {
             </div>
             <CardContent className="space-y-2 px-0">
               <CardTitle className="text-lg">
-                {t(`projects.items.${p.i18nKey}.title`)}
+                {t.projects.items[p.i18nKey].title}
               </CardTitle>
               <CardDescription>
-                {t(`projects.items.${p.i18nKey}.desc`)}
+                {t.projects.items[p.i18nKey].desc}
               </CardDescription>
               <div class="flex flex-wrap gap-1.5 pt-1">
                 {p.tags.map(tag => (
@@ -79,11 +79,11 @@ const toneClass = {
                   rel="noopener noreferrer"
                   class={buttonVariants({ variant: 'neutral', size: 'sm' })}
                 >
-                  <SiGithub /> {t('projects.code')}
+                  <SiGithub /> {t.projects.code}
                 </a>
               ) : (
                 <Button variant="neutral" size="sm" disabled>
-                  <SiGithub /> {t('projects.code')}
+                  <SiGithub /> {t.projects.code}
                 </Button>
               )}
               {p.demoUrl ? (
@@ -93,11 +93,11 @@ const toneClass = {
                   rel="noopener noreferrer"
                   class={buttonVariants({ size: 'sm' })}
                 >
-                  <ExternalLink /> {t('projects.demo')}
+                  <ExternalLink /> {t.projects.demo}
                 </a>
               ) : (
                 <Button size="sm" disabled>
-                  <ExternalLink /> {t('projects.demo')}
+                  <ExternalLink /> {t.projects.demo}
                 </Button>
               )}
             </CardFooter>

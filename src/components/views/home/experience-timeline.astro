@@ -9,9 +9,9 @@ const t = useTranslations(getLangFromUrl(Astro.url))
 
 <section id="experience" class="mx-auto max-w-5xl scroll-mt-24 px-4 py-16">
   <h2 class="mb-8 inline-block rounded-base border-2 border-border bg-surface px-4 py-2 text-2xl font-heading shadow-shadow transition-all duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0_0_var(--border)]">
-    {t('experience.title')} 💼
+    {t.experience.title} 💼
   </h2>
-  <ol class="space-y-8" aria-label={t('experience.title')}>
+  <ol class="space-y-8" aria-label={t.experience.title}>
     {experiences.map(exp => (
       <li data-reveal class="flex gap-4">
         <div class="flex flex-col items-center" aria-hidden="true">
@@ -20,18 +20,18 @@ const t = useTranslations(getLangFromUrl(Astro.url))
         </div>
         <Card className="flex-1 gap-3 py-4">
           <CardHeader className="gap-2">
-            <CardTitle className="text-lg">{t(exp.role)}</CardTitle>
+            <CardTitle className="text-lg">{t.experience[exp.i18nKey].role}</CardTitle>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="font-heading">{t(exp.company)}</span>
+              <span class="font-heading">{t.experience[exp.i18nKey].company}</span>
               <Badge variant="highlight" className="font-mono">
-                {exp.from} – {exp.to ?? t('experience.present')}
+                {exp.from} – {exp.to ?? t.experience.present}
               </Badge>
             </div>
           </CardHeader>
           <CardContent>
             <ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
-              {exp.bullets.map(bullet => (
-                <li>{t(bullet)}</li>
+              {t.experience[exp.i18nKey].bullets.map(bullet => (
+                <li>{bullet}</li>
               ))}
             </ul>
           </CardContent>
