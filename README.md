@@ -1,36 +1,39 @@
-# Astro + React + TypeScript + shadcn/ui
+# keon-landing-page
 
-This is a template for a new Astro project with React, TypeScript, and shadcn/ui.
+Personal landing page of 柯均翰 (Keon Ko): neobrutalism style, bilingual (Traditional Chinese and English), with dark mode.
 
-## Adding components
+Built with Astro, TypeScript, Tailwind CSS v4 and shadcn/ui. Every page is static HTML; React only renders shadcn/ui components and icons at build time and is not loaded in the browser.
 
-To add components to your app, run the following command:
+## Development
+
+Requires [Vite+](https://viteplus.dev) (`vp`).
 
 ```bash
-npx shadcn@latest add button
+vp install
+vp run dev        # dev server
+vp run build      # static build to dist/
+vp run preview    # preview the build
+vp test           # unit tests
+vp run lint
+vp run typecheck
 ```
 
-This will place the ui components in the `src/components` directory.
+Use `vp run build`, not `vp build`: the latter runs Vite directly instead of Astro.
 
-## Using components
+## Structure
 
-To use the components in your app, import them in an `.astro` file:
-
-```astro
----
-import { Button } from "@/components/ui/button"
----
-
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Astro App</title>
-  </head>
-  <body>
-    <div class="grid h-screen place-items-center content-center">
-      <Button>Button</Button>
-    </div>
-  </body>
-</html>
 ```
+src/
+├── i18n/          # all text (ui.ts) and translation helpers (utils.ts)
+├── pages/         # routes: / (zh-TW) and /en/
+├── views/         # page content, shared by both languages
+├── layouts/       # html shell, SEO tags, theme script
+├── components/    # sections and UI components
+├── assets/data/   # experience, projects and skills
+└── lib/           # browser scripts and utilities
+```
+
+## Editing content
+
+- Text: edit the key in both languages in `src/i18n/ui.ts`. Tests fail when a key is missing in one of them.
+- Dates, links, images and tags: edit the files in `src/assets/data/`.
