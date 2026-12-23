@@ -1,6 +1,6 @@
 ---
-import { skills } from "@/assets/data/skills"
-import { getLangFromUrl, useTranslations } from "@/i18n/utils"
+import { skills } from '@/assets/data/skills'
+import { getLangFromUrl, useTranslations } from '@/i18n/utils'
 
 const t = useTranslations(getLangFromUrl(Astro.url))
 
@@ -10,13 +10,13 @@ const copies = [false, true]
 
 <section
   id="skills"
-  aria-label={t("skills.title")}
+  aria-label={t('skills.title')}
   class="scroll-mt-24 border-y-2 border-border bg-surface py-4"
 >
   <div class="group flex overflow-hidden motion-reduce:overflow-x-auto">
-    {copies.map((isCopy) => (
+    {copies.map(isCopy => (
       <div
-        aria-hidden={isCopy ? "true" : undefined}
+        aria-hidden={isCopy ? 'true' : undefined}
         class="flex shrink-0 items-center group-hover:paused motion-safe:animate-marquee"
       >
         {skills.map(({ name, icon: Icon }) => (

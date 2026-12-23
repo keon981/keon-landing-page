@@ -1,18 +1,19 @@
 ---
-import { Mail } from "lucide-react"
-import { SiGithub } from "react-icons/si"
+import { SiGithub } from 'react-icons/si'
 
-import { buttonVariants } from "@/components/ui/button"
-import { getLangFromUrl, useTranslations } from "@/i18n/utils"
+import { Mail } from 'lucide-react'
+
+import { buttonVariants } from '@/components/ui/button'
+import { getLangFromUrl, useTranslations } from '@/i18n/utils'
 
 const t = useTranslations(getLangFromUrl(Astro.url))
 const year = String(new Date().getFullYear())
 
 const quickLinks = [
-  { key: "nav.about", href: "#about" },
-  { key: "nav.skills", href: "#skills" },
-  { key: "nav.experience", href: "#experience" },
-  { key: "nav.projects", href: "#projects" },
+  { key: 'nav.about', href: '#about' },
+  { key: 'nav.skills', href: '#skills' },
+  { key: 'nav.experience', href: '#experience' },
+  { key: 'nav.projects', href: '#projects' },
 ] as const
 ---
 
@@ -23,10 +24,10 @@ const quickLinks = [
   <div class="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
     <div>
       <h3 class="font-heading tracking-wider uppercase">
-        {t("footer.quickLinks")}
+        {t('footer.quickLinks')}
       </h3>
       <ul class="mt-4 space-y-2">
-        {quickLinks.map((l) => (
+        {quickLinks.map(l => (
           <li>
             <a
               href={l.href}
@@ -39,17 +40,17 @@ const quickLinks = [
       </ul>
     </div>
     <div class="-rotate-1">
-      <h2 class="text-2xl font-heading">{t("footer.title")} ✉️</h2>
+      <h2 class="text-2xl font-heading">{t('footer.title')} ✉️</h2>
       <div class="mt-5 flex flex-wrap gap-3">
         <a href="mailto:h21816595@gmail.com" class={buttonVariants()}>
           <Mail />
-          {t("footer.email")}
+          {t('footer.email')}
         </a>
         <a
           href="https://github.com/keon981"
           target="_blank"
           rel="noopener noreferrer"
-          class={buttonVariants({ variant: "neutral" })}
+          class={buttonVariants({ variant: 'neutral' })}
         >
           <SiGithub /> GitHub
         </a>
@@ -58,10 +59,10 @@ const quickLinks = [
   </div>
   <div class="mx-auto mt-10 flex max-w-5xl flex-col items-center justify-between gap-3 border-t-2 border-background/30 pt-6 md:flex-row">
     <p class="text-xs opacity-70">
-      {t("footer.copyright").replace("{{year}}", year)}
+      {t('footer.copyright').replace('{{year}}', year)}
     </p>
     <p class="bg-background px-3 py-1 font-mono text-xs text-foreground">
-      {"</>"} with Astro + shadcn/ui
+      {'</>'} with Astro + shadcn/ui
     </p>
   </div>
 </footer>

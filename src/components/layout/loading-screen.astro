@@ -1,10 +1,10 @@
 <script is:inline>
   // Switching language is a page load here, so only show the screen on arrival.
-  const [navigation] = performance.getEntriesByType("navigation")
-  const isLanguageSwitch =
-    navigation?.type === "navigate" &&
-    document.referrer.startsWith(`${location.origin}/`)
-  if (!isLanguageSwitch) document.documentElement.dataset.loading = ""
+  const [navigation] = performance.getEntriesByType('navigation')
+  const isLanguageSwitch
+    = navigation?.type === 'navigate'
+      && document.referrer.startsWith(`${location.origin}/`)
+  if (!isLanguageSwitch) document.documentElement.dataset.loading = ''
 </script>
 
 <div
@@ -20,7 +20,7 @@
     <div class="absolute -bottom-6 -left-6 size-10 rounded-base border-4 border-border bg-highlight shadow-shadow motion-safe:animate-pulse"></div>
     <div class="absolute -top-14 -left-14 size-16 rotate-45 border-4 border-border bg-highlight shadow-[6px_6px_0_0_var(--border)]"></div>
     <div class="mt-8 flex justify-center gap-3">
-      {[0, 1, 2, 3].map((i) => (
+      {[0, 1, 2, 3].map(i => (
         <div
           class="size-4 rounded-full bg-foreground motion-safe:animate-bounce"
           style={`animation-delay: ${i * 200}ms`}

@@ -1,52 +1,53 @@
 ---
-import { getLangFromUrl, useTranslations } from "@/i18n/utils"
-import "@/styles/global.css"
+import { getLangFromUrl, useTranslations } from '@/i18n/utils'
+
+import '@/styles/global.css'
 
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslations(lang)
 ---
 
 <!doctype html>
-<html lang={lang === "en" ? "en" : "zh-Hant"}>
+<html lang={lang === 'en' ? 'en' : 'zh-Hant'}>
   <head>
     <meta charset="UTF-8" />
     <script is:inline>
-      const getThemePreference = () => {
+      function getThemePreference() {
         if (
-          typeof localStorage !== "undefined" &&
-          localStorage.getItem("theme")
+          typeof localStorage !== 'undefined'
+          && localStorage.getItem('theme')
         ) {
-          return localStorage.getItem("theme")
+          return localStorage.getItem('theme')
         }
-        return window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light"
+        return window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light'
       }
-      const isDark = getThemePreference() === "dark"
-      document.documentElement.classList[isDark ? "add" : "remove"]("dark")
+      const isDark = getThemePreference() === 'dark'
+      document.documentElement.classList[isDark ? 'add' : 'remove']('dark')
 
-      if (typeof localStorage !== "undefined") {
+      if (typeof localStorage !== 'undefined') {
         const observer = new MutationObserver(() => {
-          const isDark = document.documentElement.classList.contains("dark")
-          localStorage.setItem("theme", isDark ? "dark" : "light")
+          const isDark = document.documentElement.classList.contains('dark')
+          localStorage.setItem('theme', isDark ? 'dark' : 'light')
         })
         observer.observe(document.documentElement, {
           attributes: true,
-          attributeFilter: ["class"],
+          attributeFilter: ['class'],
         })
       }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{t("seo.title")}</title>
-    <meta name="description" content={t("seo.description")} />
+    <title>{t('seo.title')}</title>
+    <meta name="description" content={t('seo.description')} />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={t("seo.ogTitle")} />
-    <meta property="og:description" content={t("seo.ogDescription")} />
+    <meta property="og:title" content={t('seo.ogTitle')} />
+    <meta property="og:description" content={t('seo.ogDescription')} />
     <meta property="og:image" content="https://github.com/keon981.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={t("seo.ogTitle")} />
-    <meta name="twitter:description" content={t("seo.ogDescription")} />
+    <meta name="twitter:title" content={t('seo.ogTitle')} />
+    <meta name="twitter:description" content={t('seo.ogDescription')} />
     <meta name="twitter:image" content="https://github.com/keon981.png" />
     <script is:inline type="application/ld+json">
       {

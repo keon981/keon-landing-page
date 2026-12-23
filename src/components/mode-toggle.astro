@@ -1,7 +1,7 @@
 ---
-import { Moon, Sun } from "lucide-react"
+import { Moon, Sun } from 'lucide-react'
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button'
 ---
 
 <Button
@@ -15,9 +15,9 @@ import { Button } from "@/components/ui/button"
 </Button>
 
 <script>
-  import { toggleTheme } from "@/lib/theme"
+  import { toggleTheme } from '@/lib/theme'
 
   document
-    .querySelectorAll("[data-mode-toggle]")
-    .forEach((button) => button.addEventListener("click", toggleTheme))
+    .querySelectorAll('[data-mode-toggle]')
+    .forEach(button => button.addEventListener('click', toggleTheme))
 </script>

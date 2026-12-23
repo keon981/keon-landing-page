@@ -1,25 +1,26 @@
 ---
-import { ExternalLink } from "lucide-react"
-import { SiGithub } from "react-icons/si"
+import { SiGithub } from 'react-icons/si'
 
-import { projects } from "@/assets/data/projects"
-import { Badge } from "@/components/ui/badge"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { ExternalLink } from 'lucide-react'
+
+import { projects } from '@/assets/data/projects'
+import { Badge } from '@/components/ui/badge'
+import { Button, buttonVariants } from '@/components/ui/button'
 import {
   Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardTitle,
-} from "@/components/ui/card"
-import { getLangFromUrl, useTranslations } from "@/i18n/utils"
+} from '@/components/ui/card'
+import { getLangFromUrl, useTranslations } from '@/i18n/utils'
 
 const t = useTranslations(getLangFromUrl(Astro.url))
 
 const toneClass = {
-  main: "bg-main",
-  highlight: "bg-highlight",
-  accent: "bg-accent",
+  main: 'bg-main',
+  highlight: 'bg-highlight',
+  accent: 'bg-accent',
 } as const
 ---
 
@@ -29,7 +30,7 @@ const toneClass = {
 >
   <div class="mx-auto max-w-5xl px-4">
     <h2 class="mb-8 inline-block rounded-base border-2 border-border bg-surface px-4 py-2 text-2xl font-heading shadow-shadow transition-all duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0_0_var(--border)]">
-      {t("projects.title")} 🚀
+      {t('projects.title')} 🚀
     </h2>
     <div class="grid gap-6 md:grid-cols-3">
       {projects.map((p, i) => (
@@ -54,7 +55,7 @@ const toneClass = {
                   />
                 </picture>
               ) : (
-                "🖼️"
+                '🖼️'
               )}
             </div>
             <CardContent className="space-y-2 px-0">
@@ -65,7 +66,7 @@ const toneClass = {
                 {t(`projects.items.${p.i18nKey}.desc`)}
               </CardDescription>
               <div class="flex flex-wrap gap-1.5 pt-1">
-                {p.tags.map((tag) => (
+                {p.tags.map(tag => (
                   <Badge variant="highlight">{tag}</Badge>
                 ))}
               </div>
@@ -76,13 +77,13 @@ const toneClass = {
                   href={p.codeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class={buttonVariants({ variant: "neutral", size: "sm" })}
+                  class={buttonVariants({ variant: 'neutral', size: 'sm' })}
                 >
-                  <SiGithub /> {t("projects.code")}
+                  <SiGithub /> {t('projects.code')}
                 </a>
               ) : (
                 <Button variant="neutral" size="sm" disabled>
-                  <SiGithub /> {t("projects.code")}
+                  <SiGithub /> {t('projects.code')}
                 </Button>
               )}
               {p.demoUrl ? (
@@ -90,13 +91,13 @@ const toneClass = {
                   href={p.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class={buttonVariants({ size: "sm" })}
+                  class={buttonVariants({ size: 'sm' })}
                 >
-                  <ExternalLink /> {t("projects.demo")}
+                  <ExternalLink /> {t('projects.demo')}
                 </a>
               ) : (
                 <Button size="sm" disabled>
-                  <ExternalLink /> {t("projects.demo")}
+                  <ExternalLink /> {t('projects.demo')}
                 </Button>
               )}
             </CardFooter>

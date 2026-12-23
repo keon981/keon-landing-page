@@ -1,8 +1,8 @@
 // @ts-check
 
-import tailwindcss from "@tailwindcss/vite"
-import { defineConfig } from "astro/config"
-import react from "@astrojs/react"
+import react from '@astrojs/react'
+import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'astro/config'
 
 // https://astro.build/config
 export default defineConfig({
@@ -11,7 +11,7 @@ export default defineConfig({
   },
   integrations: [react()],
   i18n: {
-    defaultLocale: "zh-TW",
-    locales: ["zh-TW", "en"],
+    defaultLocale: 'zh-TW',
+    locales: ['zh-TW', 'en'],
   },
 })

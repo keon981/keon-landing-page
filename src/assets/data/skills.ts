@@ -1,6 +1,6 @@
-import type { ComponentType } from "react"
+import type { ComponentType } from 'react'
 
-import { RiBearSmileFill } from "react-icons/ri"
+import { RiBearSmileFill } from 'react-icons/ri'
 import {
   SiFastapi,
   SiFigma,
@@ -15,9 +15,9 @@ import {
   SiTypescript,
   SiVite,
   SiVitest,
-} from "react-icons/si"
+} from 'react-icons/si'
 
-import { Cable, ScanLine } from "lucide-react"
+import { Cable, ScanLine } from 'lucide-react'
 
 export interface Skill {
   name: string
@@ -25,20 +25,20 @@ export interface Skill {
 }
 
 export const skills: Skill[] = [
-  { name: "React", icon: SiReact },
-  { name: "TypeScript", icon: SiTypescript },
-  { name: "Vite", icon: SiVite },
-  { name: "Next.js", icon: SiNextdotjs },
-  { name: "TanStack Query", icon: SiReactquery },
-  { name: "Zustand", icon: RiBearSmileFill },
-  { name: "Redux", icon: SiRedux },
-  { name: "shadcn/ui", icon: SiShadcnui },
-  { name: "Figma", icon: SiFigma },
-  { name: "Storybook", icon: SiStorybook },
-  { name: "Vitest", icon: SiVitest },
-  { name: "GitHub", icon: SiGithub },
-  { name: "GitLab", icon: SiGitlab },
-  { name: "Cornerstone.js", icon: ScanLine },
-  { name: "FastAPI", icon: SiFastapi },
-  { name: "RESTful API", icon: Cable },
+  { name: 'React', icon: SiReact },
+  { name: 'TypeScript', icon: SiTypescript },
+  { name: 'Vite', icon: SiVite },
+  { name: 'Next.js', icon: SiNextdotjs },
+  { name: 'TanStack Query', icon: SiReactquery },
+  { name: 'Zustand', icon: RiBearSmileFill },
+  { name: 'Redux', icon: SiRedux },
+  { name: 'shadcn/ui', icon: SiShadcnui },
+  { name: 'Figma', icon: SiFigma },
+  { name: 'Storybook', icon: SiStorybook },
+  { name: 'Vitest', icon: SiVitest },
+  { name: 'GitHub', icon: SiGithub },
+  { name: 'GitLab', icon: SiGitlab },
+  { name: 'Cornerstone.js', icon: ScanLine },
+  { name: 'FastAPI', icon: SiFastapi },
+  { name: 'RESTful API', icon: Cable },
 ]

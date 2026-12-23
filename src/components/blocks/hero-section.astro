@@ -1,16 +1,16 @@
 ---
-import { SiGithub } from "react-icons/si"
+import { SiGithub } from 'react-icons/si'
 
-import profileAvif from "@/assets/images/profile.avif"
-import profilePng from "@/assets/images/profile.png"
-import profileWebp from "@/assets/images/profile.webp"
-import SkillsMarquee from "@/components/blocks/skills-marquee.astro"
-import { Badge } from "@/components/ui/badge"
-import { buttonVariants } from "@/components/ui/button"
-import { getLangFromUrl, useTranslations } from "@/i18n/utils"
+import profileAvif from '@/assets/images/profile.avif'
+import profilePng from '@/assets/images/profile.png'
+import profileWebp from '@/assets/images/profile.webp'
+import SkillsMarquee from '@/components/blocks/skills-marquee.astro'
+import { Badge } from '@/components/ui/badge'
+import { buttonVariants } from '@/components/ui/button'
+import { getLangFromUrl, useTranslations } from '@/i18n/utils'
 
 const t = useTranslations(getLangFromUrl(Astro.url))
-const roles = [t("hero.roles.0"), t("hero.roles.1")]
+const roles = [t('hero.roles.0'), t('hero.roles.1')]
 ---
 
 <section
@@ -29,7 +29,7 @@ const roles = [t("hero.roles.0"), t("hero.roles.1")]
         class="font-heading text-main-foreground"
       >
         <span class="rounded-base border-2 border-border bg-main px-2 py-0.5">
-          {t("hero.greeting")}
+          {t('hero.greeting')}
         </span>
       </p>
       <h1
@@ -37,7 +37,7 @@ const roles = [t("hero.roles.0"), t("hero.roles.1")]
         data-delay="0.5"
         class="mt-4 text-4xl font-heading md:text-5xl"
       >
-        {t("hero.name")} 🫠
+        {t('hero.name')} 🫠
       </h1>
       <p
         data-enter="fade-up"
@@ -56,7 +56,7 @@ const roles = [t("hero.roles.0"), t("hero.roles.1")]
         data-delay="0.9"
         class="mt-5 max-w-xl leading-relaxed"
       >
-        {t("hero.intro")}
+        {t('hero.intro')}
       </p>
       <div class="mt-6 flex flex-wrap items-center gap-3">
         <div data-enter="fade">
@@ -66,7 +66,7 @@ const roles = [t("hero.roles.0"), t("hero.roles.1")]
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              class={buttonVariants({ variant: "neutral", size: "icon" })}
+              class={buttonVariants({ variant: 'neutral', size: 'icon' })}
             >
               <SiGithub />
             </a>
@@ -76,9 +76,9 @@ const roles = [t("hero.roles.0"), t("hero.roles.1")]
           <div data-press tabindex="-1">
             <a
               href="#contact"
-              class={buttonVariants({ variant: "accent", size: "lg" })}
+              class={buttonVariants({ variant: 'accent', size: 'lg' })}
             >
-              {t("hero.cta")}
+              {t('hero.cta')}
             </a>
           </div>
         </div>
@@ -104,13 +104,13 @@ const roles = [t("hero.roles.0"), t("hero.roles.1")]
         variant="highlight"
         className="absolute -top-2 right-4 rotate-6 font-mono font-heading"
       >
-        {t("hero.badgeRole")}
+        {t('hero.badgeRole')}
       </Badge>
       <Badge
         variant="accent"
         className="absolute bottom-4 left-2 -rotate-6 font-heading"
       >
-        {t("hero.badgeYears")}
+        {t('hero.badgeYears')}
       </Badge>
     </div>
   </div>
@@ -125,15 +125,15 @@ const roles = [t("hero.roles.0"), t("hero.roles.1")]
 </section>
 
 <script>
-  import { pageReady } from "@/lib/page-ready"
-  import { startTyping } from "@/lib/typing-text"
+  import { pageReady } from '@/lib/page-ready'
+  import { startTyping } from '@/lib/typing-text'
 
-  const element = document.querySelector<HTMLElement>("[data-typing-text]")
-  const isMotionAllowed = !matchMedia("(prefers-reduced-motion: reduce)")
+  const element = document.querySelector<HTMLElement>('[data-typing-text]')
+  const isMotionAllowed = !matchMedia('(prefers-reduced-motion: reduce)')
     .matches
 
   if (element && isMotionAllowed) {
-    const texts = JSON.parse(element.dataset.typingText ?? "[]")
+    const texts = JSON.parse(element.dataset.typingText ?? '[]')
     // Wait until the box has faded in, so the typing is visible from the start.
     pageReady.then(() => startTyping(element, texts, 1000))
   }
