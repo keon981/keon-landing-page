@@ -2,6 +2,7 @@
   "name": "keon-landing-page",
   "compatibility_date": "2026-10-01",
   "assets": { "directory": "./dist" },
+  "previews": {},
   "observability": {
     "logs": {
       "enabled": true,
