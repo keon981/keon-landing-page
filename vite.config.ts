@@ -1,13 +1,10 @@
-import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+/// <reference types="vitest/config" />
+import { getViteConfig } from 'astro/config'
 
-import path from 'node:path'
-
-export default defineConfig({
-  base: './',
-  plugins: [react(), tailwindcss()],
-  resolve: {
-    alias: { '@': path.resolve(__dirname, './src') },
+// Only used by `vp test`; Astro itself is configured in astro.config.mjs.
+export default getViteConfig({
+  test: {
+    include: ['src/__tests__/unit/**/*.test.ts'],
+    setupFiles: './src/__tests__/setup.ts',
   },
 })

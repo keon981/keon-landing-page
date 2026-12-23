@@ -1,0 +1,22 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n'
+
+import { languages } from '@/assets/i18n/ui'
+import { buttonVariants } from '@/components/ui/button'
+import { getLangFromUrl } from '@/lib/i18n'
+
+const currentLang = getLangFromUrl(Astro.url)
+const otherLanguages = Object.entries(languages).filter(
+  ([lang]) => lang !== currentLang,
+)
+---
+
+{otherLanguages.map(([lang, label]) => (
+  <a
+    href={getRelativeLocaleUrl(lang)}
+    aria-label="toggle language"
+    class={buttonVariants({ variant: 'neutral', size: 'sm' })}
+  >
+    {label}
+  </a>
+))}

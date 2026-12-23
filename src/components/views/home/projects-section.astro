@@ -1,0 +1,109 @@
+---
+import { SiGithub } from 'react-icons/si'
+
+import { ExternalLink } from 'lucide-react'
+
+import { projects } from '@/assets/data/projects'
+import { Badge } from '@/components/ui/badge'
+import { Button, buttonVariants } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardTitle,
+} from '@/components/ui/card'
+import { getLangFromUrl, useTranslations } from '@/lib/i18n'
+
+const t = useTranslations(getLangFromUrl(Astro.url))
+
+const toneClass = {
+  main: 'bg-main',
+  highlight: 'bg-highlight',
+  accent: 'bg-accent',
+} as const
+---
+
+<section
+  id="projects"
+  class="scroll-mt-24 border-t-2 border-border bg-main/10 py-16"
+>
+  <div class="mx-auto max-w-5xl px-4">
+    <h2 class="mb-8 inline-block rounded-base border-2 border-border bg-surface px-4 py-2 text-2xl font-heading shadow-shadow transition-all duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0_0_var(--border)]">
+      {t.projects.title} 🚀
+    </h2>
+    <div class="grid gap-6 md:grid-cols-3">
+      {projects.map((p, i) => (
+        <div data-reveal data-delay={i * 0.1}>
+          <Card className="group h-full gap-4 overflow-hidden p-3 pb-6 transition-transform duration-300 hover:scale-105 sm:hover:scale-103 lg:hover:scale-105">
+            <div
+              class={`flex h-36 items-center justify-center overflow-hidden rounded border-2 border-border text-4xl sm:h-44 md:h-48 ${toneClass[p.tone]} transition-transform duration-300`}
+              aria-hidden="true"
+            >
+              {p.image ? (
+                <picture class="size-full">
+                  <source srcset={p.image.avif} type="image/avif" />
+                  <source srcset={p.image.webp} type="image/webp" />
+                  <img
+                    src={p.image.fallback}
+                    alt=""
+                    width={p.image.width}
+                    height={p.image.height}
+                    loading="lazy"
+                    decoding="async"
+                    class="size-full object-cover"
+                  />
+                </picture>
+              ) : (
+                '🖼️'
+              )}
+            </div>
+            <CardContent className="space-y-2 px-0">
+              <CardTitle className="text-lg">
+                {t.projects.items[p.i18nKey].title}
+              </CardTitle>
+              <CardDescription>
+                {t.projects.items[p.i18nKey].desc}
+              </CardDescription>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                {p.tags.map(tag => (
+                  <Badge variant="highlight">{tag}</Badge>
+                ))}
+              </div>
+            </CardContent>
+            <CardFooter className="mt-auto gap-2 px-0">
+              {p.codeUrl ? (
+                <a
+                  href={p.codeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={buttonVariants({ variant: 'neutral', size: 'sm' })}
+                >
+                  <SiGithub /> {t.projects.code}
+                </a>
+              ) : (
+                <Button variant="neutral" size="sm" disabled>
+                  <SiGithub /> {t.projects.code}
+                </Button>
+              )}
+              {p.demoUrl ? (
+                <a
+                  href={p.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={buttonVariants({ size: 'sm' })}
+                >
+                  <ExternalLink /> {t.projects.demo}
+                </a>
+              ) : (
+                <Button size="sm" disabled>
+                  <ExternalLink /> {t.projects.demo}
+                </Button>
+              )}
+            </CardFooter>
+          </Card>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

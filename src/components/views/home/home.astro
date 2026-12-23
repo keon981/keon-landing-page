@@ -1,0 +1,35 @@
+---
+import Footer from '@/components/layout/footer.astro'
+import LoadingScreen from '@/components/layout/loading-screen.astro'
+import Navbar from '@/components/layout/navbar.astro'
+import RootLayout from '@/components/layout/root-layout.astro'
+import ExperienceTimeline from '@/components/views/home/experience-timeline.astro'
+import HeroSection from '@/components/views/home/hero-section.astro'
+import ProjectsSection from '@/components/views/home/projects-section.astro'
+---
+
+<RootLayout>
+  <LoadingScreen />
+  <div class="relative min-h-screen p-2 sm:p-4 md:p-6 lg:p-8">
+    <div
+      class="contour-bg pointer-events-none fixed inset-0 z-0"
+      aria-hidden="true"
+    ></div>
+    <div class="paper-grid relative z-10 mx-auto max-w-6xl border-2 border-border bg-background shadow-[4px_4px_0_0_var(--border)] transition-opacity duration-300 in-data-loading:opacity-0 md:border-4 md:shadow-[12px_12px_0_0_var(--border)]">
+      <Navbar />
+      <main class="min-h-screen">
+        <HeroSection />
+        <ExperienceTimeline />
+        <ProjectsSection />
+      </main>
+      <Footer />
+    </div>
+  </div>
+</RootLayout>
+
+<script>
+  import { initAnimations } from '@/components/views/home/animations'
+  import { pageReady } from '@/components/views/home/page-ready'
+
+  pageReady.then(initAnimations)
+</script>

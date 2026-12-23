@@ -8,6 +8,7 @@ export default antfu({
   typescript: true,
   vue: false,
   react: true,
+  astro: true,
 
   // Disable jsonc and yaml support
   jsonc: false,
@@ -103,5 +104,13 @@ export default antfu({
   rules: {
     'eslint-comments/no-unlimited-disable': 'off',
     'eslint-comments/no-unused-disable': 'off',
+  },
+}, {
+  // Code in .astro files is nested in markup, which these rules misalign
+  files: ['**/*.astro', '**/*.astro/*.{js,ts}'],
+  rules: {
+    'style/indent': 'off',
+    'style/indent-binary-ops': 'off',
+    'style/multiline-ternary': 'off',
   },
 })
