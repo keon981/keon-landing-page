@@ -28,7 +28,7 @@ src/
 ├── pages/         # routes: / (zh-TW) and /en/
 ├── components/
 │   ├── views/     # page content, shared by both languages
-│   ├── layout/    # html shell (SEO tags, theme script), navbar, footer
+│   ├── layout/    # root layout (SEO tags, fonts, theme script), navbar, footer
 │   ├── blocks/    # page sections
 │   └── ui/        # shadcn/ui components
 ├── assets/data/   # experience, projects and skills

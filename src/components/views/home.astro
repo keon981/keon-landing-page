@@ -3,12 +3,12 @@ import ExperienceTimeline from '@/components/blocks/experience-timeline.astro'
 import HeroSection from '@/components/blocks/hero-section.astro'
 import ProjectsSection from '@/components/blocks/projects-section.astro'
 import Footer from '@/components/layout/footer.astro'
-import HtmlShell from '@/components/layout/html-shell.astro'
 import LoadingScreen from '@/components/layout/loading-screen.astro'
 import Navbar from '@/components/layout/navbar.astro'
+import RootLayout from '@/components/layout/root-layout.astro'
 ---
 
-<HtmlShell>
+<RootLayout>
   <LoadingScreen />
   <div class="relative min-h-screen p-2 sm:p-4 md:p-6 lg:p-8">
     <div
@@ -25,7 +25,7 @@ import Navbar from '@/components/layout/navbar.astro'
       <Footer />
     </div>
   </div>
-</HtmlShell>
+</RootLayout>
 
 <script>
   import { initAnimations } from '@/lib/animations'
