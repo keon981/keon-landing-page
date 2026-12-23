@@ -125,6 +125,7 @@ const roles = [t("hero.roles.0"), t("hero.roles.1")]
 </section>
 
 <script>
+  import { pageReady } from "@/lib/page-ready"
   import { startTyping } from "@/lib/typing-text"
 
   const element = document.querySelector<HTMLElement>("[data-typing-text]")
@@ -134,6 +135,6 @@ const roles = [t("hero.roles.0"), t("hero.roles.1")]
   if (element && isMotionAllowed) {
     const texts = JSON.parse(element.dataset.typingText ?? "[]")
     // Wait until the box has faded in, so the typing is visible from the start.
-    startTyping(element, texts, 1000)
+    pageReady.then(() => startTyping(element, texts, 1000))
   }
 </script>
