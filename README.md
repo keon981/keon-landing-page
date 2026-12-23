@@ -11,10 +11,10 @@ Requires [Vite+](https://viteplus.dev) (`vp`).
 ```bash
 vp install
 vp run dev        # dev server
-vp run build      # static build to dist/
+vp run build      # type check, then static build to dist/
 vp run preview    # preview the build
 vp test           # unit tests
-vp run lint
+vp run lint       # vp run lint:fix also formats the code
 vp run typecheck
 ```
 
