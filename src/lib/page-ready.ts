@@ -1,4 +1,4 @@
-const MIN_LOADING_TIME = 300
+const MIN_LOADING_TIME = 2000
 
 async function finishLoading() {
   const { dataset } = document.documentElement

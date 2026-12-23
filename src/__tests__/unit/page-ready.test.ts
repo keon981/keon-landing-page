@@ -19,10 +19,10 @@ afterEach(() => {
 })
 
 describe("pageReady", () => {
-  it("keeps the loading screen for at least 300ms", async () => {
+  it("keeps the loading screen for at least 2 seconds", async () => {
     const root = stubPage("<html data-loading>", Promise.resolve())
     await import("@/lib/page-ready")
-    await vi.advanceTimersByTimeAsync(299)
+    await vi.advanceTimersByTimeAsync(1999)
     expect(root).toHaveAttribute("data-loading")
     await vi.advanceTimersByTimeAsync(1)
     expect(root).not.toHaveAttribute("data-loading")
