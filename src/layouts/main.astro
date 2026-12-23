@@ -1,9 +1,13 @@
 ---
+import { getLangFromUrl, useTranslations } from "@/i18n/utils"
 import "@/styles/global.css"
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
 ---
 
 <!doctype html>
-<html lang="zh-Hant">
+<html lang={lang === "en" ? "en" : "zh-Hant"}>
   <head>
     <meta charset="UTF-8" />
     <script is:inline>
@@ -33,25 +37,16 @@ import "@/styles/global.css"
       }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Keon Ke</title>
-    <meta
-      name="description"
-      content="Keon Ko— 網頁前端工程師。3 年 React / TypeScript / Vite 經驗，專注醫療影像系統與高效能後台介面。"
-    />
+    <title>{t("seo.title")}</title>
+    <meta name="description" content={t("seo.description")} />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="柯均翰 Keon Ko｜網頁前端工程師" />
-    <meta
-      property="og:description"
-      content="3 年 React / TypeScript / Vite 經驗，專注醫療影像系統與高效能後台介面。"
-    />
+    <meta property="og:title" content={t("seo.ogTitle")} />
+    <meta property="og:description" content={t("seo.ogDescription")} />
     <meta property="og:image" content="https://github.com/keon981.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="柯均翰 Keon Ko｜網頁前端工程師" />
-    <meta
-      name="twitter:description"
-      content="3 年 React / TypeScript / Vite 經驗，專注醫療影像系統與高效能後台介面。"
-    />
+    <meta name="twitter:title" content={t("seo.ogTitle")} />
+    <meta name="twitter:description" content={t("seo.ogDescription")} />
     <meta name="twitter:image" content="https://github.com/keon981.png" />
     <script is:inline type="application/ld+json">
       {

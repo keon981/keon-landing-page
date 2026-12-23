@@ -18,7 +18,7 @@ export interface ProjectImage {
 
 export interface Project {
   id: string
-  i18nKey: string // projects.items.<i18nKey>.title / .desc
+  i18nKey: "p1" | "p2" | "p3" // projects.items.<i18nKey>.title / .desc
   tags: string[]
   codeUrl: string | null
   demoUrl: string | null

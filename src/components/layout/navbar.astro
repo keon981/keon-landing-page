@@ -1,0 +1,96 @@
+---
+import { Menu } from "lucide-react"
+
+import LanguagePicker from "@/components/layout/language-picker.astro"
+import ModeToggle from "@/components/mode-toggle.astro"
+import { Button, buttonVariants } from "@/components/ui/button"
+import { getLangFromUrl, useTranslations } from "@/i18n/utils"
+import { cn } from "@/lib/utils"
+
+const t = useTranslations(getLangFromUrl(Astro.url))
+
+const links = [
+  { key: "nav.about", href: "#about" },
+  { key: "nav.skills", href: "#skills" },
+  { key: "nav.experience", href: "#experience" },
+  { key: "nav.projects", href: "#projects" },
+] as const
+---
+
+<header
+  data-navbar
+  class="sticky top-0 z-50 px-4 pt-4 delay-200 duration-500 ease-out fill-mode-backwards slide-in-from-top-[120%] motion-safe:animate-in"
+>
+  <nav
+    data-navbar-bar
+    class="mx-auto flex max-w-5xl items-center gap-4 rounded-base border-2 border-border bg-main px-4 py-2 text-main-foreground shadow-shadow transition-transform duration-300 ease-in-out data-hidden:-translate-y-[calc(100%+40px)]"
+  >
+    <a
+      href="#about"
+      aria-label="home"
+      class="-rotate-2 font-mono text-xl font-heading transition-transform duration-300 hover:rotate-0"
+    >
+      K.
+    </a>
+    <div class="hidden flex-1 items-center gap-4 md:flex">
+      {links.map((l) => (
+        <a
+          href={l.href}
+          class="text-sm font-heading transition-all duration-200 hover:-translate-y-1 hover:rotate-2"
+        >
+          {t(l.key)}
+        </a>
+      ))}
+    </div>
+    <div class="ml-auto flex items-center gap-2 md:ml-0">
+      <LanguagePicker />
+      <ModeToggle />
+      <a
+        href="#contact"
+        class={cn(
+          buttonVariants({ variant: "accent", size: "sm" }),
+          "hidden md:inline-flex"
+        )}
+      >
+        {t("nav.cta")}
+      </a>
+      <Button
+        variant="neutral"
+        size="icon"
+        className="md:hidden"
+        aria-label={t("nav.openMenu")}
+        aria-expanded={false}
+        data-navbar-burger
+      >
+        <Menu />
+      </Button>
+    </div>
+  </nav>
+
+  <div
+    data-navbar-menu
+    hidden
+    class="absolute inset-x-4 top-full z-50 mt-2 md:hidden"
+  >
+    <div class="flex flex-col gap-3 rounded-base border-2 border-border bg-surface p-4 shadow-[8px_8px_0_0_var(--border)]">
+      {links.map((l) => (
+        <a
+          href={l.href}
+          class="rounded-base border-2 border-border bg-main p-2 text-center font-heading text-main-foreground shadow-shadow transition-transform hover:rotate-2"
+        >
+          {t(l.key)}
+        </a>
+      ))}
+      <a href="#contact" class={buttonVariants({ variant: "accent" })}>
+        {t("nav.cta")}
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { initNavbar } from "@/lib/navbar"
+
+  const header = document.querySelector<HTMLElement>("[data-navbar]")
+  if (header) initNavbar(header)
+</script>

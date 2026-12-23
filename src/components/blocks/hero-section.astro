@@ -1,0 +1,129 @@
+---
+import { SiGithub } from "react-icons/si"
+
+import profileAvif from "@/assets/images/profile.avif"
+import profilePng from "@/assets/images/profile.png"
+import profileWebp from "@/assets/images/profile.webp"
+import SkillsMarquee from "@/components/blocks/skills-marquee.astro"
+import { Badge } from "@/components/ui/badge"
+import { buttonVariants } from "@/components/ui/button"
+import { getLangFromUrl, useTranslations } from "@/i18n/utils"
+
+const t = useTranslations(getLangFromUrl(Astro.url))
+const roles = [t("hero.roles.0"), t("hero.roles.1")]
+
+const enter =
+  "fill-mode-backwards duration-500 ease-out fade-in-0 slide-in-from-bottom-5 motion-safe:animate-in"
+const pop =
+  "fill-mode-backwards duration-500 ease-[cubic-bezier(0.34,1.4,0.64,1)] zoom-in-0 motion-safe:animate-in"
+---
+
+<section
+  id="about"
+  class="relative flex scroll-mt-24 flex-col overflow-hidden md:h-[calc(100vh-8rem)] md:max-h-225 md:min-h-150"
+>
+  <div
+    aria-hidden="true"
+    class="paper-grid pointer-events-none absolute inset-0 mask-[radial-gradient(ellipse_at_center,black_40%,transparent_85%)]"
+  ></div>
+  <div class="relative z-10 mx-auto grid max-w-5xl flex-1 items-center gap-10 px-4 pt-10 pb-10 md:grid-cols-[3fr_2fr] md:pb-24">
+    <div>
+      <p class:list={["font-heading text-main-foreground delay-300", enter]}>
+        <span class="rounded-base border-2 border-border bg-main px-2 py-0.5">
+          {t("hero.greeting")}
+        </span>
+      </p>
+      <h1
+        class:list={["mt-4 text-4xl font-heading delay-500 md:text-5xl", enter]}
+      >
+        {t("hero.name")} 🫠
+      </h1>
+      <p
+        class:list={[
+          "mt-3 inline-block rounded-base border-2 border-border bg-highlight px-2 py-1 font-mono text-lg font-heading text-main-foreground delay-700",
+          enter,
+        ]}
+      >
+        <span
+          data-typing-text={JSON.stringify(roles)}
+          class="after:content-['|'] motion-safe:after:animate-cursor"
+        >
+          {roles[0]}
+        </span>
+      </p>
+      <p class:list={["mt-5 max-w-xl leading-relaxed delay-900", enter]}>
+        {t("hero.intro")}
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <div class:list={["delay-1100", pop]}>
+          <div class="transition-transform duration-300 hover:scale-110 motion-safe:hover:animate-wiggle">
+            <a
+              href="https://github.com/keon981"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              class={buttonVariants({ variant: "neutral", size: "icon" })}
+            >
+              <SiGithub />
+            </a>
+          </div>
+        </div>
+        <div class:list={["delay-1500", pop]}>
+          <div class="transition-transform active:scale-95">
+            <a
+              href="#contact"
+              class={buttonVariants({ variant: "accent", size: "lg" })}
+            >
+              {t("hero.cta")}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class:list={["relative delay-1500", enter]}>
+      <div class="relative mx-auto flex h-64 w-56 items-end justify-center overflow-hidden rounded-t-full rounded-b-base border-2 border-border bg-main shadow-shadow">
+        <picture class="size-full">
+          <source srcset={profileAvif.src} type="image/avif" />
+          <source srcset={profileWebp.src} type="image/webp" />
+          <img
+            src={profilePng.src}
+            alt="keon"
+            width={448}
+            height={512}
+            decoding="async"
+            class="size-full object-cover"
+          />
+        </picture>
+      </div>
+      <Badge
+        variant="highlight"
+        className="absolute -top-2 right-4 rotate-6 font-mono font-heading"
+      >
+        {t("hero.badgeRole")}
+      </Badge>
+      <Badge
+        variant="accent"
+        className="absolute bottom-4 left-2 -rotate-6 font-heading"
+      >
+        {t("hero.badgeYears")}
+      </Badge>
+    </div>
+  </div>
+
+  <div class="z-10 w-full delay-1200 duration-700 ease-out fill-mode-backwards fade-in-0 slide-in-from-bottom-25 motion-safe:animate-in md:absolute md:bottom-0 md:left-0">
+    <SkillsMarquee />
+  </div>
+</section>
+
+<script>
+  import { startTyping } from "@/lib/typing-text"
+
+  const element = document.querySelector<HTMLElement>("[data-typing-text]")
+  const isMotionAllowed = !matchMedia("(prefers-reduced-motion: reduce)")
+    .matches
+
+  if (element && isMotionAllowed) {
+    startTyping(element, JSON.parse(element.dataset.typingText ?? "[]"))
+  }
+</script>
