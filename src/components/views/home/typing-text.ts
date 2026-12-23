@@ -1,11 +1,11 @@
 const KEY_DELAY = 60
 const HOLD_DELAY = 1800
 
-function wait(ms: number) {
+function wait(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms))
 }
 
-async function typeText(element: HTMLElement, next: string) {
+async function typeText(element: HTMLElement, next: string): Promise<void> {
   let current = element.textContent ?? ''
   while (current !== next) {
     current = next.startsWith(current)
@@ -20,7 +20,7 @@ export async function startTyping(
   element: HTMLElement,
   texts: string[],
   startDelay = 0,
-) {
+): Promise<void> {
   element.textContent = ''
   await wait(startDelay)
   for (let i = 0; ; i++) {

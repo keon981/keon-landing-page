@@ -1,6 +1,6 @@
 const MIN_LOADING_TIME = 300
 
-async function finishLoading() {
+async function finishLoading(): Promise<void> {
   const { dataset } = document.documentElement
   if (!('loading' in dataset)) return
   await Promise.all([

@@ -1,4 +1,4 @@
-export function initNavbar(header: HTMLElement) {
+export function initNavbar(header: HTMLElement): void {
   const bar = header.querySelector<HTMLElement>('[data-navbar-bar]')
   const burger = header.querySelector<HTMLElement>('[data-navbar-burger]')
   const menu = header.querySelector<HTMLElement>('[data-navbar-menu]')

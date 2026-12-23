@@ -29,11 +29,11 @@ const entrances: Record<string, Entrance> = {
   },
 }
 
-function getDelay(element: Element) {
+function getDelay(element: Element): number {
   return Number((element as HTMLElement).dataset.delay ?? 0)
 }
 
-export function initAnimations() {
+export function initAnimations(): void {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
   for (const [name, { keyframes, options }] of Object.entries(entrances)) {

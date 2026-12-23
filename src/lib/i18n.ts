@@ -10,7 +10,7 @@ export function getLangFromUrl(url: URL): Lang {
 }
 
 // eslint-disable-next-line react/no-unnecessary-use-prefix -- name from the Astro i18n recipe
-export function useTranslations(lang: Lang) {
+export function useTranslations(lang: Lang): (key: UiKey) => string {
   const localizedUI: Record<string, string> = ui[lang]
   return function t(key: UiKey): string {
     return key in localizedUI ? localizedUI[key] : ui[defaultLang][key]
