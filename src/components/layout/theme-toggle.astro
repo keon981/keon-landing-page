@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
   variant="neutral"
   size="icon"
   aria-label="toggle theme"
-  data-mode-toggle
+  data-theme-toggle
 >
   <Moon className="dark:hidden" />
   <Sun className="hidden dark:block" />
@@ -18,6 +18,6 @@ import { Button } from '@/components/ui/button'
   import { toggleTheme } from '@/lib/theme'
 
   document
-    .querySelectorAll('[data-mode-toggle]')
+    .querySelectorAll('[data-theme-toggle]')
     .forEach(button => button.addEventListener('click', toggleTheme))
 </script>

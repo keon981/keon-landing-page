@@ -2,7 +2,7 @@
 import { Menu } from 'lucide-react'
 
 import LanguagePicker from '@/components/layout/language-picker.astro'
-import ModeToggle from '@/components/mode-toggle.astro'
+import ThemeToggle from '@/components/layout/theme-toggle.astro'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { getLangFromUrl, useTranslations } from '@/i18n/utils'
 import { cn } from '@/lib/utils'
@@ -46,7 +46,7 @@ const links = [
     </div>
     <div class="ml-auto flex items-center gap-2 md:ml-0">
       <LanguagePicker />
-      <ModeToggle />
+      <ThemeToggle />
       <a
         href="#contact"
         class={cn(
