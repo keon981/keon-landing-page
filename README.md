@@ -1,6 +1,6 @@
 # keon-landing-page
 
-Personal landing page of 柯均翰 (Keon Ko): neobrutalism style, bilingual (Traditional Chinese and English), with dark mode.
+Personal landing page of 柯均翰 (Keon Ke): neobrutalism style, bilingual (Traditional Chinese and English), with dark mode.
 
 Built with Astro, TypeScript, Tailwind CSS v4 and shadcn/ui. Every page is static HTML; React only renders shadcn/ui components and icons at build time and is not loaded in the browser.
 

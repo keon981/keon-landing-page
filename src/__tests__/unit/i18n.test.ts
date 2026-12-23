@@ -33,7 +33,7 @@ describe("useTranslations", () => {
 
   it("returns the text of the given language", () => {
     expect(zh("hero.name")).toBe("我是柯均翰")
-    expect(en("hero.name")).toBe("I'm Keon Ko")
+    expect(en("hero.name")).toBe("I'm Keon Ke")
   })
 
   it("keeps an intentionally empty text", () => {

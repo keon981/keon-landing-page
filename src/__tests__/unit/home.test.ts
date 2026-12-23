@@ -6,8 +6,8 @@ import { renderAstro } from "../render-astro"
 
 describe("Home", () => {
   it.each([
-    ["/", "zh-Hant", "柯均翰 Keon Ko｜網頁前端工程師"],
-    ["/en/", "en", "Keon Ko | Front-End Engineer"],
+    ["/", "zh-Hant", "柯均翰 Keon Ke｜網頁前端工程師"],
+    ["/en/", "en", "Keon Ke | Front-End Engineer"],
   ] as const)("sets lang and SEO text at %s", async (path, lang, ogTitle) => {
     const { document } = await renderAstro(Home, path)
     expect(document.documentElement).toHaveAttribute("lang", lang)

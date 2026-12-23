@@ -31,7 +31,7 @@ describe("Footer", () => {
   it("renders English at /en/", async () => {
     const { view } = await renderAstro(Footer, "/en/")
     const year = new Date().getFullYear()
-    expect(view.getByText(`© ${year} Keon Ko`)).toBeInTheDocument()
+    expect(view.getByText(`© ${year} Keon Ke`)).toBeInTheDocument()
     expect(view.getByRole("link", { name: "Email Me" })).toBeInTheDocument()
   })
 })

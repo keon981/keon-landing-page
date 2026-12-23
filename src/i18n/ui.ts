@@ -9,8 +9,8 @@ export const ui = {
   "zh-TW": {
     "seo.title": "Keon Ke",
     "seo.description":
-      "Keon Ko— 網頁前端工程師。3 年 React / TypeScript / Vite 經驗，專注醫療影像系統與高效能後台介面。",
-    "seo.ogTitle": "柯均翰 Keon Ko｜網頁前端工程師",
+      "Keon Ke— 網頁前端工程師。3 年 React / TypeScript / Vite 經驗，專注醫療影像系統與高效能後台介面。",
+    "seo.ogTitle": "柯均翰 Keon Ke｜網頁前端工程師",
     "seo.ogDescription":
       "3 年 React / TypeScript / Vite 經驗，專注醫療影像系統與高效能後台介面。",
     "nav.about": "關於",
@@ -62,8 +62,8 @@ export const ui = {
   en: {
     "seo.title": "Keon Ke",
     "seo.description":
-      "Keon Ko — Front-End Engineer. 3 years of React / TypeScript / Vite experience, focused on medical imaging systems and high-performance admin interfaces.",
-    "seo.ogTitle": "Keon Ko | Front-End Engineer",
+      "Keon Ke — Front-End Engineer. 3 years of React / TypeScript / Vite experience, focused on medical imaging systems and high-performance admin interfaces.",
+    "seo.ogTitle": "Keon Ke | Front-End Engineer",
     "seo.ogDescription":
       "3 years of React / TypeScript / Vite experience, focused on medical imaging systems and high-performance admin interfaces.",
     "nav.about": "About",
@@ -73,7 +73,7 @@ export const ui = {
     "nav.cta": "Get in Touch",
     "nav.openMenu": "Open menu",
     "hero.greeting": "Hello!",
-    "hero.name": "I'm Keon Ko",
+    "hero.name": "I'm Keon Ke",
     "hero.roles.0": "Front-End Engineer",
     "hero.roles.1": "React Developer",
     "hero.intro":
@@ -110,6 +110,6 @@ export const ui = {
     "footer.title": "Get in Touch!",
     "footer.quickLinks": "Quick Links",
     "footer.email": "Email Me",
-    "footer.copyright": "© {{year}} Keon Ko",
+    "footer.copyright": "© {{year}} Keon Ke",
   },
 } as const

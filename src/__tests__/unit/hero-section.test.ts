@@ -16,7 +16,7 @@ describe("HeroSection", () => {
 
   it("renders English at /en/", async () => {
     const { view } = await renderAstro(HeroSection, "/en/")
-    expect(view.getByText(/I'm Keon Ko/)).toBeInTheDocument()
+    expect(view.getByText(/I'm Keon Ke/)).toBeInTheDocument()
   })
 
   it("contains the first role before any script runs", async () => {
